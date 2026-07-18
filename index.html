@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação RAR - Coordenação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-active {
+            border-bottom: 3px solid #fbbf24; /* Yellow */
+            color: #fbbf24;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+        .arrow-up { color: #10b981; } /* Green */
+        .arrow-down { color: #ef4444; } /* Red */
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho -->
+    <header class="bg-[#003366] text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-line text-yellow-400 text-2xl"></i>
+                    <span class="font-poppins font-bold text-lg tracking-tight uppercase">DADOS RAR - COORDENAÇÃO</span>
+                </div>
+                <nav class="hidden md:flex space-x-6 h-full items-center text-xs font-semibold uppercase tracking-wider">
+                    <button onclick="showSection('junho')" id="btn-junho" class="nav-btn tab-active px-2 py-7 transition-all">Junho</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- SECÇÃO: MÊS JUNHO -->
+        <section id="junho" class="content-section active">
+            <div class="bg-[#004080] text-white py-12 md:py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-3 uppercase tracking-wide">DADOS RAR – MÊS JUNHO</h2>
+                    <div class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4 text-blue-100 text-lg">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-user-tie"></i> Coordenador(a): <strong>Lilianne</strong></span>
+                        <span class="hidden md:inline">|</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-building"></i> Cliente: <strong>MV</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+                
+                <!-- 1. DADOS GERAIS E RENTABILIDADE -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-3">1. Dados Gerais e Rentabilidade</h3>
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border-t-4 border-blue-600 mb-6 stat-card p-6">
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold uppercase mb-1">Receita Bruta</p>
+                                <p class="text-xl md:text-2xl font-bold text-gray-800">R$ 29.800,00</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold uppercase mb-1">Receita Líquida</p>
+                                <p class="text-xl md:text-2xl font-bold text-gray-800">R$ 23.330,00</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold uppercase mb-1">Custo Operacional</p>
+                                <p class="text-xl md:text-2xl font-bold text-red-500">R$ 16.927,79</p>
+                            </div>
+                            <div class="col-span-2 md:col-span-1 border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-4">
+                                <p class="text-gray-500 text-xs font-bold uppercase mb-1">Resultado Final</p>
+                                <p class="text-xl font-bold text-green-600">R$ 8.402,21 <span class="text-sm font-normal">(lucro)</span></p>
+                            </div>
+                            <div class="col-span-2 md:col-span-1 border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-4">
+                                <p class="text-gray-500 text-xs font-bold uppercase mb-1">Margem de Lucro</p>
+                                <p class="text-2xl font-bold text-blue-600">33,2%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Análise -->
+                    <div class="bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-400 text-sm text-gray-700 leading-relaxed shadow-sm">
+                        <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-comment-dots text-blue-500"></i> Análise do Coordenador e Comparativo</h4>
+                        <p class="text-justify mb-4">
+                            O aumento da lucratividade da operação neste mês é reflexo direto da otimização das despesas operacionais e da ausência de prejuízo processual. A redução estratégica dos custos com correspondentes, somada à readequação do quadro da equipe, resultou em uma margem de rentabilidade superior à registrada no mês anterior.
+                        </p>
+                        
+                        <!-- Comparativo Box -->
+                        <div class="bg-white p-5 rounded-xl border border-blue-200 shadow-sm grid md:grid-cols-2 gap-6 relative">
+                            <div class="absolute -top-3 left-4 bg-blue-600 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">Evolução Maio x Junho</div>
+                            
+                            <div>
+                                <h5 class="font-bold text-blue-800 text-xs uppercase mb-3 border-b pb-1"><i class="fa-solid fa-money-bill-trend-up text-blue-500 mr-1"></i> Custos e Prejuízos</h5>
+                                <ul class="space-y-3 text-sm">
+                                    <li class="flex flex-col">
+                                        <span class="text-gray-500 text-xs font-semibold">Custo com Correspondente</span> 
+                                        <span class="font-bold text-green-600">R$ 960,00 <span class="text-gray-400 text-xs font-normal ml-1">(vs R$ 1.040,00 em Maio)</span> <i class="fa-solid fa-arrow-down ml-1"></i></span>
+                                    </li>
+                                    <li class="flex flex-col">
+                                        <span class="text-gray-500 text-xs font-semibold">Prejuízo Processual</span> 
+                                        <span class="font-bold text-green-600">Zero ocorrências <span class="text-gray-400 text-xs font-normal ml-1">(vs R$ 6.967,52 em Maio)</span> <i class="fa-solid fa-arrow-down ml-1"></i></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold text-blue-800 text-xs uppercase mb-3 border-b pb-1"><i class="fa-solid fa-ranking-star text-blue-500 mr-1"></i> Performance Jurídica</h5>
+                                <ul class="space-y-3 text-sm">
+                                    <li class="flex flex-col">
+                                        <span class="text-gray-500 text-xs font-semibold">Taxa de Êxito Geral</span> 
+                                        <span class="font-bold text-green-600">61,5% <span class="text-gray-400 text-xs font-normal ml-1">(vs 46,43% em Maio)</span> <i class="fa-solid fa-arrow-up ml-1"></i></span>
+                                    </li>
+                                    <li class="flex flex-col">
+                                        <span class="text-gray-500 text-xs font-semibold">TKM (Ticket Médio)</span> 
+                                        <span class="font-bold text-green-600">Zero condenações <span class="text-gray-400 text-xs font-normal ml-1">(vs R$ 874,88 em Maio)</span> <i class="fa-solid fa-arrow-down ml-1"></i></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. METAS CLIENTE -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-yellow-400 pl-3">2. Metas Cliente</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        
+                        <!-- Êxito -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between stat-card">
+                            <div>
+                                <div class="flex items-center justify-between border-b pb-4 mb-4">
+                                    <h4 class="font-bold text-slate-800 text-lg uppercase"><i class="fa-solid fa-gavel text-slate-500 mr-2"></i> Taxa de Êxito Geral</h4>
+                                    <span class="text-3xl font-bold text-blue-700 bg-blue-50 px-4 py-1 rounded-lg">61,5%</span>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <!-- 1º Grau -->
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="font-bold text-slate-700">1º Grau</span>
+                                            <span class="font-bold text-slate-800">63,3%</span>
+                                        </div>
+                                        <p class="text-xs text-gray-600 text-justify mb-2">
+                                            <strong>30 decisões:</strong> 11 de procedência, 10 de improcedência, 8 extinções e 1 desistência da ação.
+                                        </p>
+                                        <div class="bg-white p-2 rounded text-[11px] text-gray-500 border-l-2 border-slate-300">
+                                            Objeto de maior procedência foi Negativação indevida com 4 condenações, em compensação também tivemos 4 decisões de improcedência também em Negativação indevida, como maior objeto.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 2º Grau -->
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="font-bold text-slate-700">2º Grau</span>
+                                            <span class="font-bold text-slate-800">55,5%</span>
+                                        </div>
+                                        <p class="text-xs text-gray-600 text-justify mb-2">
+                                            <strong>9 decisões:</strong> 5 improvidos para o Autor (mantendo a improcedência), 3 decisões de improvimento para o Cliente e 1 provido para o autor (revertendo a improcedência).
+                                        </p>
+                                        <div class="bg-white p-2 rounded text-[11px] text-red-500 border-l-2 border-red-300">
+                                            A reversão (provido para o autor) ocorreu em um processo sobre fraude.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TKM e SLAs -->
+                        <div class="flex flex-col gap-6">
+                            
+                            <!-- TKM -->
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 stat-card">
+                                <h4 class="text-xs font-bold uppercase text-gray-500 mb-2">TKM (Ticket Médio)</h4>
+                                <div class="flex items-center gap-3">
+                                    <div class="bg-green-100 p-3 rounded-full text-green-600">
+                                        <i class="fa-solid fa-check-circle text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-lg font-bold text-gray-800">Zero Pagamentos</p>
+                                        <p class="text-sm text-gray-600">Não houve o pagamento de condenações do cliente no mês de junho.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SLAs de Atendimento -->
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 stat-card flex-grow">
+                                <h4 class="text-xs font-bold uppercase text-gray-500 mb-4 border-b pb-2">SLAs e Atendimento</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-semibold text-gray-700">SLA de E-mails</span>
+                                            <span class="font-bold text-green-600">100%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                        <p class="text-[11px] text-gray-500 mt-1">100% respondidas em 24h (Meta: 100%). Monitoramento contínuo.</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="font-semibold text-gray-700">Tratamento de Agenda</span>
+                                            <span class="font-bold text-orange-500">91%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-orange-400 h-2 rounded-full" style="width: 91%"></div>
+                                        </div>
+                                        <p class="text-[11px] text-gray-500 mt-1">Ordens cumpridas em até 48h (Meta: 95%).</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Qualidade e Encerramentos -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        
+                        <!-- Qualidade Técnica -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-purple-500">
+                            <h3 class="font-bold text-lg mb-4 text-gray-800"><i class="fa-solid fa-award text-purple-500 mr-2"></i> Qualidade Técnica e Consultiva</h3>
+                            
+                            <div class="mb-4">
+                                <h4 class="text-xs font-bold uppercase text-gray-500 border-b pb-1 mb-2">Controle de Qualidade Técnica</h4>
+                                <p class="text-sm text-gray-700"><span class="font-bold text-2xl text-purple-700 mr-2">27</span> peças validadas com zero alteração estratégica e ajustes mínimos.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-gray-500 border-b pb-1 mb-2">Assertividade Consultiva</h4>
+                                <p class="text-sm text-gray-700"><span class="font-bold text-gray-800">52</span> pareceres encaminhados em maio.</p>
+                                <div class="bg-purple-50 mt-2 p-3 rounded-lg flex items-start gap-2">
+                                    <i class="fa-solid fa-bullseye text-purple-600 mt-0.5"></i>
+                                    <p class="text-xs text-purple-900 leading-relaxed">
+                                        <strong>48 casos validados integralmente</strong> pelo cliente com concordância de estratégia.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Encerramento -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-green-500">
+                            <h3 class="font-bold text-lg mb-4 text-gray-800"><i class="fa-solid fa-flag-checkered text-green-500 mr-2"></i> Encerramento e Faturamento</h3>
+                            
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="text-center bg-gray-50 p-3 rounded-xl border border-gray-100 flex-1">
+                                    <p class="text-xs text-gray-500 font-bold uppercase">Total Encerrados</p>
+                                    <p class="text-2xl font-bold text-gray-800">11</p>
+                                </div>
+                                <div class="text-center bg-green-50 p-3 rounded-xl border border-green-100 flex-1">
+                                    <p class="text-xs text-green-600 font-bold uppercase">Improcedências</p>
+                                    <p class="text-2xl font-bold text-green-700">5</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-gray-700 text-justify space-y-3">
+                                <p>Faturamento extra de <strong>R$ 4.000,00</strong> a título de êxito (50% da meta de 10 improcedências/mês).</p>
+                                
+                                <div class="bg-gray-50 p-3 rounded-lg border-l-2 border-gray-300 text-xs">
+                                    <strong class="text-gray-800">Sobre o volume de encerramentos:</strong> O resultado abaixo da meta se deu por poucas oportunidades processuais de baixa neste mês, justificado pelo fato de que muitos processos da carteira encontram-se atualmente em grau de recurso (interpostos por nós ou pela parte autora), aguardando julgamento.
+                                </div>
+
+                                <div class="bg-yellow-50 p-3 rounded-lg border-l-2 border-yellow-400 text-xs text-yellow-900 mt-2">
+                                    <strong>Oportunidade Comercial:</strong> Identificamos a chance de incremento de receita. Propomos alinhar comercialmente com o cliente para que as sentenças de extinção por ilegitimidade também passem a ser remuneradas como êxito.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plano de Ação -->
+                    <div class="bg-slate-800 text-white p-6 rounded-2xl shadow-md">
+                        <h4 class="font-bold text-yellow-400 mb-2 uppercase text-sm tracking-wider flex items-center gap-2"><i class="fa-solid fa-rocket"></i> Plano de Ação (Indicadores fora da meta)</h4>
+                        <p class="text-sm text-gray-200 leading-relaxed text-justify">
+                            Mapeamento proativo de processos em fase final de julgamento e intensificação de pedidos de baixa/extinção junto às secretarias para superar a meta de 10 encerramentos e alavancar o faturamento de honorários de êxito.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5. PROJETOS E PROJEÇÕES FUTURAS -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-teal-500 pl-3">3. Projetos e Projeções Futuras</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        
+                        <!-- Projeto -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 bg-gray-200 text-gray-600 text-[10px] font-bold px-3 py-1 rounded-bl-lg">Status: Não iniciado</div>
+                            <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> Desenvolvimento do Cliente</h4>
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <p class="text-xs font-bold uppercase text-gray-500 mb-1">Ideia / Iniciativa</p>
+                                    <p class="text-gray-700 text-justify">Saneamento técnico das peças de defesa no objeto "Negativação Indevida" para identificação de melhorias, associado ao aumento de despachos estratégicos com a utilização do infográfico institucional elaborado pelo cliente, demonstrando de forma didática a dinâmica de suas operações.</p>
+                                </div>
+                                <div class="bg-teal-50 p-3 rounded-lg">
+                                    <p class="text-xs font-bold uppercase text-teal-800 mb-1">Impacto Esperado</p>
+                                    <p class="text-teal-900 text-justify text-xs">Elevação da taxa de êxito por meio de uma abordagem visual e persuasiva junto aos magistrados, combatendo na causa raiz o principal gargalo de condenações da carteira.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Projeções -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                            <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-binoculars text-blue-500 mr-2"></i> Projeções Futuras (Próximo Mês)</h4>
+                            <div class="text-sm text-gray-700 leading-relaxed text-justify space-y-3">
+                                <p>
+                                    A estratégia prioritária será direcionada ao aumento de despachos, memoriais e sustentações orais. 
+                                </p>
+                                <p class="bg-blue-50 border-l-2 border-blue-400 p-3 rounded text-blue-900">
+                                    O objetivo central desta atuação é reverter o cenário de perdas, elevando o índice de improcedências e, fundamentalmente, promovendo a educação do Poder Judiciário acerca das especificidades operacionais e do modelo de negócios do cliente.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-6">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs">
+            <p>&copy; 2026 - Relatório RAR Coordenação</p>
+            <p class="mt-2 md:mt-0 font-bold bg-gray-100 px-3 py-1 rounded">CONFIDENCIAL</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            //            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
